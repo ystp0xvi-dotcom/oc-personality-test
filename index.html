@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#485443">
+<title>OC人格测试60问</title><!-- Neo-minimalism / Card based layered design / approachable sophistication / Color palette: #F4D9D6 / #E5E8D8 / #D99A9B / #C5D1BE -->
+<style>
+:root{--bg:#fbf8ed;--paper:#fffdf4;--ink:#485443;--muted:#7f8b73;--line:#dce8bd;--accent:#ff82a2;--accent2:#bdde93;--soft:#f0e7e2;--shadow:0 18px 60px rgba(35,25,20,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,#fff8f5 0,#fbf8ed 38%,#f2efe9 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.65}
+button{font:inherit}.wrap{width:min(720px,100%);margin:auto;padding:22px 16px 50px}.top{padding:24px 4px 18px}.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--accent2);text-transform:uppercase}.title{font-size:clamp(34px,10vw,58px);line-height:1.08;letter-spacing:-.055em;margin:8px 0 12px;font-weight:800}.lead{color:var(--muted);font-size:14px;margin:0;max-width:590px}.hero{margin-top:18px;background:var(--ink);color:#fff;border-radius:28px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"OC";position:absolute;right:-8px;bottom:-35px;font-size:150px;font-weight:900;letter-spacing:-.1em;color:rgba(255,255,255,.05)}.hero h2{margin:0 0 8px;font-size:18px}.hero p{margin:0;color:#d5d1cc;font-size:13px}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.pill{border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 10px;font-size:11px;color:#eee}
+.progressBox{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.9);backdrop-filter:blur(14px);padding:10px 0 8px}.progressTop{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px}.bar{height:4px;background:#ddd6cd;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:.35s}
+.card{background:rgba(255,253,250,.86);border:1px solid var(--line);border-radius:25px;padding:20px;margin-top:14px;box-shadow:0 8px 35px rgba(35,25,20,.04)}.section{font-size:11px;letter-spacing:.12em;color:var(--accent2);margin-bottom:8px}.qnum{font-size:11px;color:#aaa49b}.question{font-size:20px;line-height:1.45;font-weight:750;letter-spacing:-.02em;margin:6px 0 18px}.option{width:100%;text-align:left;border:1px solid var(--line);background:#fffdf4;border-radius:17px;padding:14px 14px;margin:9px 0;cursor:pointer;transition:.18s;display:flex;align-items:flex-start;gap:12px;color:var(--ink)}.option:hover{transform:translateY(-1px);border-color:#cbb7b3}.option:active{transform:scale(.99)}.option .idx{flex:none;width:25px;height:25px;border-radius:50%;background:#f1ebe5;display:grid;place-items:center;font-size:11px;color:#756d65}.option.selected{background:#f1e5e3;border-color:var(--accent);box-shadow:0 5px 20px rgba(200,141,145,.13)}.nav{display:flex;gap:10px;margin-top:14px}.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:15px;padding:12px 17px;cursor:pointer;font-weight:700;flex:1}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.35;cursor:not-allowed}.hidden{display:none!important}
+.resultHero{background:var(--ink);color:#fff;border-radius:30px;padding:26px;box-shadow:var(--shadow);margin-top:16px}.code{font-size:42px;letter-spacing:.08em;font-weight:850}.typeName{font-size:18px;margin-top:2px}.resultIntro{color:#d9d4ce;font-size:13px;margin:10px 0 0}.sectionTitle{font-size:18px;margin:26px 0 10px;letter-spacing:-.02em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px}.metric .mhead{display:flex;justify-content:space-between;font-size:12px}.meter{height:6px;background:#e9e2da;border-radius:99px;margin:10px 0 5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}.metric small{color:var(--muted);font-size:10px}.analysis{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px}.analysis p{margin:0 0 12px;color:#4e4944;font-size:13px}.analysis p:last-child{margin-bottom:0}.trait{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0;font-size:13px}.trait:last-child{border-bottom:0}.tag{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--soft);font-size:10px;color:#765c60}.visual{display:grid;grid-template-columns:1fr 1fr;gap:10px}.visual .v{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px}.v b{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.v span{font-size:14px;font-weight:700}.scoreNote{font-size:11px;color:var(--muted);margin-top:10px}.foot{padding:28px 2px 0;text-align:center;color:#aaa39a;font-size:10px}.mini{font-size:11px;color:var(--muted)}
+@media(max-width:520px){.wrap{padding:12px 12px 38px}.card{padding:17px;border-radius:22px}.question{font-size:18px}.grid,.visual{grid-template-columns:1fr}.hero{border-radius:24px}.resultHero{border-radius:24px}}
+
+    :root{
+      --pink-soft:#F4D9D6;
+      --pink:#D99A9B;
+      --lime:#E5E8D8;
+      --green:#C5D1BE;
+      --green-deep:#718474;
+      --cream:#F9F0ED;
+    }
+    </style>
+
+<style>
+.site-credit{
+  width:min(920px, calc(100% - 32px));
+  margin:28px auto 18px;
+  padding:16px 0 8px;
+  text-align:center;
+  color:#718474;
+  font-size:12px;
+  letter-spacing:.16em;
+  font-weight:600;
+}
+.site-credit span{
+  display:inline-block;
+  padding:7px 14px;
+  border:1px solid #C5D1BE;
+  border-radius:999px;
+  background:#E5E8D8;
+}
+</style>
+
+<style id="ginyu-palette-override">
+:root{
+  --bg:#F9F0ED !important;
+  --paper:#FCF7F4 !important;
+  --ink:#567357 !important;
+  --muted:#8A958A !important;
+  --line:#D9DFD7 !important;
+  --accent:#D99A9B !important;
+  --accent2:#718474 !important;
+  --pink-soft:#F4D9D6 !important;
+  --pink:#D99A9B !important;
+  --lime:#E5E8D8 !important;
+  --green:#C5D1BE !important;
+  --green-deep:#718474 !important;
+}
+html,body{
+  background:#F9F0ED !important;
+  color:#567357 !important;
+}
+.hero,.hero-card,.intro,.cover,.landing,.result-hero{
+  background:#F4D9D6 !important;
+  color:#567357 !important;
+}
+.card,.question-card,.result-card,.panel{
+  background:#FCF7F4 !important;
+}
+button,.option,.choice{
+  border-color:#C5D1BE !important;
+}
+button:hover,.option:hover,.choice:hover,
+.option.selected,.choice.selected{
+  background:#E5E8D8 !important;
+  border-color:#718474 !important;
+}
+.progress-fill,.bar-fill{
+  background:#D99A9B !important;
+}
+.site-credit span{
+  background:#E5E8D8 !important;
+  border-color:#C5D1BE !important;
+  color:#718474 !important;
+}
+</style>
+
+<style id="ginyu-morandi-theme">
+:root{
+  --bg:#F9F0ED !important;
+  --paper:#FCF7F4 !important;
+  --ink:#567357 !important;
+  --muted:#8A958A !important;
+  --line:#D9DFD7 !important;
+  --accent:#D99A9B !important;
+  --accent2:#718474 !important;
+  --pink-soft:#F4D9D6 !important;
+  --pink:#D99A9B !important;
+  --lime:#E5E8D8 !important;
+  --green:#C5D1BE !important;
+  --green-deep:#567357 !important;
+}
+html,body{
+  background:#F9F0ED !important;
+  color:#567357 !important;
+}
+.hero,.hero-card,.intro,.cover,.landing,.result-hero{
+  background:#F4D9D6 !important;
+  color:#567357 !important;
+}
+.card,.question-card,.result-card,.panel{
+  background:#FCF7F4 !important;
+  border-color:#D9DFD7 !important;
+}
+button,.option,.choice{
+  border-color:#C5D1BE !important;
+  color:#567357 !important;
+}
+button:hover,.option:hover,.choice:hover,
+.option.selected,.choice.selected{
+  background:#E5E8D8 !important;
+  border-color:#718474 !important;
+}
+.progress-fill,.bar-fill{
+  background:#D99A9B !important;
+}
+.site-credit span{
+  background:#E5E8D8 !important;
+  border-color:#C5D1BE !important;
+  color:#567357 !important;
+}
+</style>
+
+<style id="ginyu-final-readability-fix">
+/* 交换截图中标记的两个区域：Hero 与「下一题」按钮 */
+.hero{
+  background:#567357 !important;
+  color:#D8D8D3 !important;
+}
+.hero h2,
+.hero p,
+.hero .eyebrow,
+.hero .pill{
+  color:#D8D8D3 !important;
+}
+.hero .pill{
+  border-color:rgba(216,216,211,.38) !important;
+}
+.btn:not(.ghost){
+  background:#E58889 !important;
+  border-color:#E58889 !important;
+  color:#6E706B !important;
+}
+.btn.ghost{
+  color:#6E706B !important;
+  border-color:#D9DFD7 !important;
+  background:#FCF7F4 !important;
+}
+/* 其余文字统一为柔和灰色，避免粉/绿色文字过艳 */
+body,
+.top,
+.lead,
+.section,
+.qnum,
+.question,
+.option,
+.progressTop,
+.mini,
+.card,
+.resultHero,
+.resultHero h2,
+.resultHero p{
+  color:#6E706B !important;
+}
+.title{
+  color:#6E706B !important;
+}
+.option .idx{
+  color:#777873 !important;
+}
+</style>
+
+<style id="ginyu-soft-morandi-hero">
+:root{
+  --bg:#F7F1EA !important;
+  --paper:#FCF8F3 !important;
+  --ink:#6E706B !important;
+  --muted:#91918B !important;
+  --line:#DDD8D0 !important;
+  --accent:#D99A9B !important;
+  --accent2:#849784 !important;
+}
+
+/* 页面保持暖米白 */
+html,body{
+  background:#F7F1EA !important;
+}
+
+/* Hero 改为更浅、更灰、更莫兰迪的鼠尾草绿 */
+.hero{
+  background:#D8DED4 !important;
+  color:#6E706B !important;
+  border-color:#E4E0D9 !important;
+  box-shadow:none !important;
+}
+.hero h2,
+.hero p,
+.hero .eyebrow,
+.hero .pill{
+  color:#6E706B !important;
+}
+.hero .pill{
+  border-color:#BEC8BC !important;
+  background:rgba(252,248,243,.32) !important;
+}
+
+/* Hero 内强调色使用低饱和灰粉 */
+.hero .btn,
+.hero button{
+  background:#D99A9B !important;
+  border-color:#D99A9B !important;
+  color:#6E706B !important;
+}
+
+/* 其他区域继续保持暖米白 */
+.card,.question-card,.result-card,.panel{
+  background:#FCF8F3 !important;
+}
+</style>
+
+<style id="ginyu-lavender-lime-theme">
+:root{
+  --bg:#FAF8FC !important;
+  --paper:#FFFFFF !important;
+  --ink:#6E6674 !important;
+  --muted:#9A91A3 !important;
+  --line:#E9DBF4 !important;
+  --accent:#D7E9B8 !important;
+  --accent2:#886896 !important;
+}
+
+html,body{
+  background:#FAF8FC !important;
+  color:#6E6674 !important;
+}
+
+.hero,.hero-card,.intro,.cover,.landing,.result-hero{
+  background:#E9DBF4 !important;
+  color:#886896 !important;
+}
+
+.hero h2,.hero p,.hero .eyebrow,.hero .pill{
+  color:#886896 !important;
+}
+
+.hero .pill{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+}
+
+.card,.question-card,.result-card,.panel{
+  background:#FFFFFF !important;
+  border-color:#E9DBF4 !important;
+}
+
+.option,.choice{
+  background:#FAF8FC !important;
+  border-color:#E9DBF4 !important;
+  color:#6E6674 !important;
+}
+
+.option:hover,.choice:hover,.option.selected,.choice.selected{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+}
+
+button,.btn:not(.ghost){
+  background:#886896 !important;
+  color:#FFFFFF !important;
+}
+
+.progress-fill,.bar-fill{
+  background:#D7E9B8 !important;
+}
+
+.site-credit span{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+  color:#886896 !important;
+}
+</style>
+
+<style id="ginyu-muted-postal-green">
+:root{
+  --accent:#D7E9B8 !important;
+  --soft-lime:#F0F6DE !important;
+  --green:#D7E9B8 !important;
+  --green-deep:#9BB67F !important;
+  --accent2:#806D8A !important;
+}
+.hero .pill{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+}
+.option:hover,.choice:hover,
+.option.selected,.choice.selected{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+}
+.progress-fill,.bar-fill{
+  background:#D7E9B8 !important;
+}
+.site-credit span{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+  color:#806D8A !important;
+}
+button,.btn:not(.ghost){
+  background:#806D8A !important;
+  border-color:#806D8A !important;
+  color:#FCFAFD !important;
+}
+</style>
+
+<style id="ginyu-light-green-only">
+:root{
+  --accent:#D7E9B8 !important;
+  --soft-lime:#F0F6DE !important;
+  --green:#D7E9B8 !important;
+  --green-deep:#9BB67F !important;
+}
+
+/* Hero 内绿色区域 */
+.hero .pill{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+}
+
+/* 选项选中状态 */
+.option:hover,.choice:hover,
+.option.selected,.choice.selected{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+}
+
+/* 进度条 */
+.progress-fill,.bar-fill{
+  background:#D7E9B8 !important;
+}
+
+/* 底部署名 */
+.site-credit span{
+  background:#F0F6DE !important;
+  border-color:#D7E9B8 !important;
+}
+</style>
+
+<style id="ginyu-result-soft-morandi">
+.resultHero{background:#E8DFEA !important;color:#6E6674 !important;border:1px solid #DCCFE0 !important;box-shadow:0 10px 32px rgba(100,80,110,.07) !important;}
+.resultHero .eyebrow{color:#8B7A91 !important;}
+.resultHero .code{color:#806D8A !important;}
+.resultHero .typeName{color:#6E6674 !important;}
+.resultHero .resultIntro{color:#817982 !important;}
+.resultHero::after{content:"OC";position:absolute;right:-8px;bottom:-35px;font-size:150px;font-weight:900;color:rgba(128,109,138,.06);}
+</style>
+<style id="ginyu-footer-near-result">
+.site-credit{width:min(720px,calc(100% - 24px));margin:8px auto 12px !important;padding:2px 0 4px !important;}
+.site-credit span{padding:6px 13px !important;}
+</style>
+
+<style id="ginyu-layout-copy-oc-fix">
+/* 顶部文字与下方卡片统一左/右边界 */
+.top{
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+.lead{
+  max-width:680px !important;
+}
+
+/* 第 1 / 60 题进度区也做成与 Hero、题目卡一致的圆角矩形 */
+.progressBox{
+  position:sticky !important;
+  top:0 !important;
+  z-index:20 !important;
+  width:100% !important;
+  margin:14px 0 0 !important;
+  padding:13px 18px 12px !important;
+  border:1px solid #E0D9D4 !important;
+  border-radius:24px !important;
+  background:rgba(252,248,243,.96) !important;
+  box-shadow:0 7px 24px rgba(80,70,65,.045) !important;
+  backdrop-filter:blur(14px) !important;
+}
+
+/* 题目卡保持同一条边界、同一圆角语言 */
+#questionCard{
+  width:100% !important;
+  margin-top:14px !important;
+  border-radius:25px !important;
+  background:#FCF8F3 !important;
+}
+
+/* 结果卡同样与主体内容对齐 */
+.resultHero{
+  width:100% !important;
+  margin-top:16px !important;
+}
+
+/* @Ginyu 靠近主题结果盒子，避免下面留下过大空白 */
+.site-credit{
+  width:min(720px, calc(100% - 24px)) !important;
+  margin:4px auto 10px !important;
+  padding:0 0 3px !important;
+}
+
+/* 所有结果说明中的“你的OC更像”都不再指向测试者本人 */
+</style>
+
+<style id="ginyu-final-spacing-and-60q-fix">
+/* 顶部说明与下方 Hero 内部内容保持同一视觉内缩，不再贴边 */
+.top > .eyebrow,
+.top > .title,
+.top > .lead{
+  margin-left:24px !important;
+  margin-right:24px !important;
+}
+.top > .lead{max-width:none !important;}
+/* 四维度中的视觉/配饰问题统一归入角色锚点；核心价值聚焦信念、原则与行动 */
+/* 确保题库始终完整显示 60 题，最后一题才进入结果页 */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">OC PERSONALITY ARCHIVE / 60 QUESTIONS</div>
+    <h1 class="title">OC人格测试60问</h1>
+    <p class="lead">把你的OC当成一个真实的人来回答。这里没有“正确答案”，60道选择会从性格、关系、价值观与角色内核四个层面，拼出一份属于TA的角色人格档案。</p>
+    <div class="hero">
+      <h2>像做 MBTI 一样，测出你的 OC。</h2>
+      <p></p>
+      <div class="pills"><span class="pill">60 QUESTIONS</span><span class="pill">4 OPTIONS</span><span class="pill">32 TYPES</span><span class="pill">MOBILE FIRST</span></div>
+    </div>
+  </header>
+
+  <main id="test">
+    <div class="progressBox">
+      <div class="progressTop"><span id="counter">第 1 / 60 题</span><span id="pct">0%</span></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <section id="questionCard" class="card">
+      <div class="section" id="sectionName">Ⅰ 性格底色</div>
+      <div class="qnum" id="qnum">01</div>
+      <div class="question" id="question"></div>
+      <div id="options"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev">上一题</button>
+        <button class="btn" id="next" disabled>下一题</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="result" class="hidden">
+    <div class="resultHero">
+      <div class="eyebrow" style="color:#d8aeb2">YOUR OC TYPE</div>
+      <div class="code" id="resultCode">INFP-C</div>
+      <div class="typeName" id="typeName"></div>
+      <p class="resultIntro" id="resultIntro"></p>
+    </div>
+
+    <h2 class="sectionTitle">人格维度</h2>
+    <div class="grid" id="metrics"></div>
+
+    <h2 class="sectionTitle">你的OC人格画像</h2>
+    <div class="analysis" id="analysis"></div>
+
+    <h2 class="sectionTitle">一句话总结</h2>
+    <div class="analysis"><p id="summary"></p><div class="scoreNote">提示：这是一个创作型人格测试，不是心理诊断。结果用于帮助你整理OC设定、获得创作灵感。</div></div>
+
+    <div class="nav">
+      <button class="btn ghost" id="restart">重新测试</button>
+      <button class="btn" id="copy">复制结果</button>
+    </div>
+  </section>
+  <div class="foot">OC PERSONALITY ARCHIVE · 60Q · Made for character creation</div>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "如果你的OC进入一个完全陌生的聚会，TA最可能：", "o": [{"t": "先找安静角落观察大家", "a": "I", "b": "C"}, {"t": "主动认识几个人", "a": "E", "b": "F"}, {"t": "直接融入热闹中心", "a": "E", "b": "V"}, {"t": "先找一个看起来可靠的人", "a": "I", "b": "F"}]}, {"q": "当OC独自拥有一整天自由时间，TA会：", "o": [{"t": "安静做自己的兴趣", "a": "I", "b": "J"}, {"t": "临时出门探索", "a": "P", "b": "E"}, {"t": "沉浸在幻想或创作里", "a": "N", "b": "P"}, {"t": "整理房间和计划未来", "a": "S", "b": "J"}]}, {"q": "有人主动夸奖OC时，TA更可能：", "o": [{"t": "轻轻道谢，表情不变", "a": "T", "b": "C"}, {"t": "明显开心并回夸对方", "a": "F", "b": "E"}, {"t": "害羞躲开视线", "a": "I", "b": "F"}, {"t": "开玩笑把夸奖带过", "a": "E", "b": "V"}]}, {"q": "OC第一次来到陌生城市，TA会：", "o": [{"t": "先查路线和规则", "a": "S", "b": "J"}, {"t": "随便走走再说", "a": "P", "b": "N"}, {"t": "寻找最有故事感的地方", "a": "N", "b": "F"}, {"t": "先观察当地人的生活", "a": "S", "b": "I"}]}, {"q": "面对朋友的坏情绪，OC会：", "o": [{"t": "直接帮对方分析问题", "a": "T", "b": "S"}, {"t": "先陪着对方，让TA安心", "a": "F", "b": "C"}, {"t": "讲个笑话转移气氛", "a": "E", "b": "V"}, {"t": "默默准备实际能帮上的东西", "a": "I", "b": "J"}]}, {"q": "如果计划突然被打乱，OC通常：", "o": [{"t": "立刻重新安排步骤", "a": "J", "b": "T"}, {"t": "觉得意外也挺有趣", "a": "P", "b": "N"}, {"t": "有点失落，但会配合大家", "a": "F", "b": "C"}, {"t": "干脆把今天变成完全不同的冒险", "a": "P", "b": "E"}]}, {"q": "OC更愿意相信：", "o": [{"t": "亲眼看到的事实", "a": "S", "b": "T"}, {"t": "长期积累的经验", "a": "S", "b": "J"}, {"t": "第一直觉", "a": "N", "b": "F"}, {"t": "脑海里突然出现的可能性", "a": "N", "b": "P"}]}, {"q": "如果发现一扇没人知道的门，OC会：", "o": [{"t": "先确认安全再打开", "a": "S", "b": "J"}, {"t": "马上推开看看", "a": "P", "b": "E"}, {"t": "猜测门后可能藏着秘密", "a": "N", "b": "F"}, {"t": "先找人一起调查", "a": "E", "b": "S"}]}, {"q": "OC与人争执时最看重：", "o": [{"t": "逻辑是否成立", "a": "T", "b": "J"}, {"t": "彼此有没有受伤", "a": "F", "b": "C"}, {"t": "谁更有底气说服对方", "a": "T", "b": "V"}, {"t": "能不能找到双方都舒服的办法", "a": "F", "b": "P"}]}, {"q": "别人误解OC时，TA更可能：", "o": [{"t": "耐心解释事实", "a": "T", "b": "C"}, {"t": "先沉默，之后再说", "a": "I", "b": "J"}, {"t": "立刻反驳回去", "a": "E", "b": "V"}, {"t": "觉得不必解释，时间会证明", "a": "P", "b": "N"}]}, {"q": "OC选择衣服时更在意：", "o": [{"t": "舒服耐穿", "a": "S", "b": "P"}, {"t": "剪裁和秩序感", "a": "J", "b": "T"}, {"t": "是否能表达今天的心情", "a": "F", "b": "E"}, {"t": "是否像另一个世界的人", "a": "N", "b": "V"}]}, {"q": "如果OC有一间专属房间，TA会把它布置成：", "o": [{"t": "干净简洁、东西都有位置", "a": "J", "b": "S"}, {"t": "柔软温暖、很多抱枕", "a": "F", "b": "C"}, {"t": "满墙收藏和奇怪小物", "a": "E", "b": "V"}, {"t": "像秘密基地一样充满故事", "a": "N", "b": "P"}]}, {"q": "OC最容易被哪种礼物打动：", "o": [{"t": "对方亲手做的东西", "a": "F", "b": "C"}, {"t": "刚好解决TA需要的小物", "a": "S", "b": "T"}, {"t": "罕见而独特的收藏", "a": "N", "b": "V"}, {"t": "一封认真写给TA的信", "a": "F", "b": "I"}]}, {"q": "如果OC养宠物，TA更可能：", "o": [{"t": "照表照顾，记录饮食", "a": "J", "b": "S"}, {"t": "凭感觉陪伴它", "a": "P", "b": "F"}, {"t": "选择个性很强的动物", "a": "V", "b": "N"}, {"t": "选择安静黏人的动物", "a": "C", "b": "I"}]}, {"q": "OC最不喜欢别人：", "o": [{"t": "不守约", "a": "J", "b": "T"}, {"t": "忽视别人的感受", "a": "F", "b": "C"}, {"t": "限制TA的自由", "a": "P", "b": "V"}, {"t": "把复杂事情说得很无聊", "a": "N", "b": "E"}]}, {"q": "面对一项长期任务，OC通常：", "o": [{"t": "拆成小步骤完成", "a": "J", "b": "S"}, {"t": "有灵感就集中爆发", "a": "P", "b": "N"}, {"t": "找伙伴一起坚持", "a": "E", "b": "F"}, {"t": "等压力出现后效率最高", "a": "P", "b": "V"}]}, {"q": "OC更像哪种天气：", "o": [{"t": "晴朗而稳定", "a": "S", "b": "C"}, {"t": "阴天和微风", "a": "I", "b": "F"}, {"t": "雷雨前的压迫感", "a": "V", "b": "N"}, {"t": "忽晴忽雨的夏日", "a": "P", "b": "E"}]}, {"q": "如果OC可以拥有一种力量，TA更想：", "o": [{"t": "治愈别人", "a": "F", "b": "C"}, {"t": "看见未来的可能", "a": "N", "b": "P"}, {"t": "控制局面和规则", "a": "T", "b": "J"}, {"t": "自由穿梭任何地方", "a": "E", "b": "V"}]}, {"q": "OC遇到失败后最可能：", "o": [{"t": "复盘哪里出错", "a": "T", "b": "J"}, {"t": "先消化情绪", "a": "F", "b": "I"}, {"t": "换条完全不同的路", "a": "P", "b": "N"}, {"t": "找人吐槽完继续", "a": "E", "b": "V"}]}, {"q": "别人把OC称为“奇怪的人”，TA会：", "o": [{"t": "觉得无所谓", "a": "T", "b": "V"}, {"t": "有点在意，但不会说", "a": "F", "b": "I"}, {"t": "反而觉得这是夸奖", "a": "N", "b": "E"}, {"t": "问对方具体哪里奇怪", "a": "S", "b": "J"}]}, {"q": "OC最喜欢的故事结局是：", "o": [{"t": "一切回到平静日常", "a": "S", "b": "C"}, {"t": "留下温柔余韵", "a": "F", "b": "C"}, {"t": "命运彻底被改写", "a": "N", "b": "V"}, {"t": "开放式、让人继续猜", "a": "P", "b": "N"}]}, {"q": "如果TA必须在两件事中选一件，TA更可能选：", "o": [{"t": "稳定但普通的生活", "a": "S", "b": "J"}, {"t": "不确定但有趣的未来", "a": "N", "b": "P"}, {"t": "有人陪伴的旅程", "a": "E", "b": "F"}, {"t": "完全属于自己的道路", "a": "I", "b": "V"}]}, {"q": "OC表达喜欢的方式更像：", "o": [{"t": "记住对方的小习惯", "a": "S", "b": "F"}, {"t": "直接说出来", "a": "E", "b": "F"}, {"t": "偷偷准备惊喜", "a": "I", "b": "N"}, {"t": "嘴上嫌弃、行动照顾", "a": "T", "b": "C"}]}, {"q": "如果有人向OC求助，TA会：", "o": [{"t": "只要能帮就立刻帮", "a": "F", "b": "E"}, {"t": "先判断自己是否有能力", "a": "T", "b": "S"}, {"t": "给出方法但不替对方决定", "a": "T", "b": "I"}, {"t": "陪对方一起想办法", "a": "F", "b": "P"}]}, {"q": "OC的秘密通常是：", "o": [{"t": "很少主动告诉任何人", "a": "I", "b": "J"}, {"t": "只告诉最亲近的人", "a": "F", "b": "C"}, {"t": "藏在玩笑和轻松表面下", "a": "E", "b": "V"}, {"t": "连TA自己都还没想明白", "a": "N", "b": "P"}]}, {"q": "如果TA收到一张没有署名的信，会：", "o": [{"t": "检查笔迹和细节", "a": "S", "b": "T"}, {"t": "猜是谁写的", "a": "N", "b": "F"}, {"t": "直接去找可能的人", "a": "E", "b": "V"}, {"t": "收藏起来，慢慢观察", "a": "I", "b": "C"}]}, {"q": "OC面对规则时更接近：", "o": [{"t": "规则让事情更可靠", "a": "J", "b": "S"}, {"t": "合理就遵守，不合理就改", "a": "T", "b": "V"}, {"t": "能少一点规则最好", "a": "P", "b": "E"}, {"t": "规则背后一定有原因", "a": "N", "b": "I"}]}, {"q": "如果朋友突然消失一天不回消息，OC会：", "o": [{"t": "先担心对方是否出事", "a": "F", "b": "C"}, {"t": "等对方有空再联系", "a": "T", "b": "I"}, {"t": "主动打电话确认", "a": "E", "b": "J"}, {"t": "猜测各种可能性", "a": "N", "b": "P"}]}, {"q": "OC最容易对什么产生执念：", "o": [{"t": "一个未完成的计划", "a": "J", "b": "T"}, {"t": "一个忘不掉的人", "a": "F", "b": "I"}, {"t": "一个神秘的答案", "a": "N", "b": "V"}, {"t": "一个突然冒出的新兴趣", "a": "P", "b": "E"}]}, {"q": "如果让OC重新设计自己，TA会优先改变：", "o": [{"t": "发型和整体轮廓", "a": "V", "b": "E"}, {"t": "眼神和表情", "a": "F", "b": "C"}, {"t": "服装细节", "a": "S", "b": "J"}, {"t": "发色和特殊元素", "a": "N", "b": "P"}]}, {"q": "当TA必须做一个重大选择时，最能推动TA的是：", "o": [{"t": "不想让重要的人失望", "a": "F", "b": "C"}, {"t": "想证明自己能做到", "a": "T", "b": "V"}, {"t": "想知道另一条路会通向哪里", "a": "N", "b": "P"}, {"t": "希望把事情掌握在自己手里", "a": "J", "b": "V"}]}, {"q": "TA最难放下的东西通常是：", "o": [{"t": "一段重要的关系", "a": "F", "b": "C"}, {"t": "一个没有完成的目标", "a": "J", "b": "T"}, {"t": "一个始终想不通的问题", "a": "N", "b": "V"}, {"t": "曾经拥有的自由", "a": "P", "b": "I"}]}, {"q": "当TA被逼到绝境，最可能暴露出：", "o": [{"t": "保护别人的本能", "a": "F", "b": "C"}, {"t": "不肯认输的意志", "a": "T", "b": "V"}, {"t": "突然改变规则的想法", "a": "N", "b": "P"}, {"t": "想彻底离开一切的冲动", "a": "I", "b": "P"}]}, {"q": "TA最希望自己被记住的，是：", "o": [{"t": "曾经认真对待过别人", "a": "F", "b": "C"}, {"t": "做成过一件困难的事", "a": "T", "b": "J"}, {"t": "留下过独特的想法", "a": "N", "b": "V"}, {"t": "始终活成自己的样子", "a": "I", "b": "P"}]}, {"q": "如果必须牺牲一种东西，TA最不愿牺牲：", "o": [{"t": "与重要之人的联系", "a": "F", "b": "C"}, {"t": "自己的原则", "a": "T", "b": "V"}, {"t": "想象未来的可能性", "a": "N", "b": "P"}, {"t": "做决定的自由", "a": "P", "b": "I"}]}, {"q": "TA面对自己的错误时，更可能：", "o": [{"t": "先在意伤害了谁", "a": "F", "b": "C"}, {"t": "找出原因并修正", "a": "T", "b": "J"}, {"t": "重新思考是不是还有别的解法", "a": "N", "b": "P"}, {"t": "接受结果，然后继续往前走", "a": "P", "b": "V"}]}, {"q": "TA最容易被什么真正激怒：", "o": [{"t": "重要的人被轻视", "a": "F", "b": "C"}, {"t": "别人故意扭曲事实", "a": "T", "b": "V"}, {"t": "别人用规则限制所有可能性", "a": "N", "b": "P"}, {"t": "别人替TA决定人生方向", "a": "I", "b": "V"}]}, {"q": "当TA获得意想不到的机会，第一反应更可能是：", "o": [{"t": "想想它会不会影响身边的人", "a": "F", "b": "C"}, {"t": "判断它是否值得投入", "a": "T", "b": "J"}, {"t": "兴奋于它可能带来的新世界", "a": "N", "b": "P"}, {"t": "先答应下来，再边走边看", "a": "P", "b": "E"}]}, {"q": "TA最需要通过什么确认“自己是谁”：", "o": [{"t": "自己与别人之间的关系", "a": "F", "b": "C"}, {"t": "做出的决定与承担的结果", "a": "T", "b": "V"}, {"t": "相信的理念与想象", "a": "N", "b": "I"}, {"t": "能够选择的人生方向", "a": "P", "b": "V"}]}, {"q": "如果TA必须面对一个无法改变的现实，TA更可能：", "o": [{"t": "接受它，但尽量保护重要的人", "a": "F", "b": "C"}, {"t": "寻找还能改变的部分", "a": "T", "b": "V"}, {"t": "重新定义这件事的意义", "a": "N", "b": "P"}, {"t": "换一条路，继续自己的生活", "a": "P", "b": "I"}]}, {"q": "TA的代表配色更可能是：", "o": [{"t": "奶油白＋浅粉", "a": "C", "b": "F"}, {"t": "灰紫＋银色", "a": "I", "b": "N"}, {"t": "深蓝＋黑色", "a": "T", "b": "V"}, {"t": "红橙＋金色", "a": "E", "b": "V"}]}, {"q": "TA最适合的配饰是：", "o": [{"t": "蝴蝶结", "a": "F", "b": "C"}, {"t": "细项链", "a": "I", "b": "J"}, {"t": "耳环/金属扣", "a": "V", "b": "T"}, {"t": "花朵/奇幻饰品", "a": "N", "b": "P"}]}, {"q": "如果TA穿制服，TA会：", "o": [{"t": "穿得一丝不苟", "a": "J", "b": "S"}, {"t": "加入柔软可爱的配饰", "a": "F", "b": "C"}, {"t": "改得很有个性", "a": "V", "b": "P"}, {"t": "偷偷加入不属于制服的元素", "a": "N", "b": "E"}]}, {"q": "如果TA穿便服，TA更可能：", "o": [{"t": "基础款、很好搭", "a": "S", "b": "J"}, {"t": "宽松柔软", "a": "C", "b": "P"}, {"t": "利落酷感", "a": "V", "b": "T"}, {"t": "层层叠搭、风格混合", "a": "N", "b": "E"}]}, {"q": "OC最有辨识度的地方应该是：", "o": [{"t": "一眼就能认出的刘海", "a": "J", "b": "S"}, {"t": "特别的眼睛", "a": "F", "b": "C"}, {"t": "强烈的发色", "a": "V", "b": "E"}, {"t": "复杂而独特的发型", "a": "N", "b": "P"}]}, {"q": "TA笑起来更像：", "o": [{"t": "嘴角轻轻上扬", "a": "I", "b": "C"}, {"t": "明显灿烂的笑", "a": "E", "b": "F"}, {"t": "带一点坏笑", "a": "V", "b": "T"}, {"t": "神秘又让人猜不透", "a": "N", "b": "P"}]}, {"q": "TA生气时更可能：", "o": [{"t": "沉默下来", "a": "I", "b": "T"}, {"t": "明显委屈", "a": "F", "b": "C"}, {"t": "直接反击", "a": "E", "b": "V"}, {"t": "冷静地记住这件事", "a": "J", "b": "T"}]}, {"q": "TA害羞时会：", "o": [{"t": "脸红并躲开视线", "a": "F", "b": "I"}, {"t": "装作没事", "a": "T", "b": "V"}, {"t": "笑着转移话题", "a": "E", "b": "P"}, {"t": "突然变得话很多", "a": "N", "b": "E"}]}, {"q": "TA最明显的弱点是：", "o": [{"t": "太容易心软", "a": "F", "b": "C"}, {"t": "想太多", "a": "N", "b": "I"}, {"t": "不愿低头", "a": "T", "b": "V"}, {"t": "三分钟热度", "a": "P", "b": "E"}]}, {"q": "TA最强的优点是：", "o": [{"t": "可靠、能坚持", "a": "J", "b": "S"}, {"t": "共情和治愈别人", "a": "F", "b": "C"}, {"t": "聪明、临场反应快", "a": "T", "b": "V"}, {"t": "创造力和想象力", "a": "N", "b": "P"}]}, {"q": "如果TA是故事主角，TA更可能：", "o": [{"t": "慢慢成长为可靠的人", "a": "S", "b": "J"}, {"t": "寻找属于自己的归宿", "a": "F", "b": "I"}, {"t": "打破规则改变世界", "a": "T", "b": "V"}, {"t": "在旅途中不断发现新可能", "a": "N", "b": "P"}]}, {"q": "如果TA是反派，TA的动机更可能：", "o": [{"t": "为了守护某个重要的人", "a": "F", "b": "C"}, {"t": "因为TA认为只有自己是对的", "a": "T", "b": "V"}, {"t": "因为世界太无聊", "a": "P", "b": "E"}, {"t": "为了完成一个没人理解的理想", "a": "N", "b": "I"}]}, {"q": "如果TA获得一座城，TA会：", "o": [{"t": "建立明确的制度", "a": "J", "b": "T"}, {"t": "让所有人自由生活", "a": "P", "b": "E"}, {"t": "把城市变成温柔的家", "a": "F", "b": "C"}, {"t": "创造一座充满奇迹的城市", "a": "N", "b": "V"}]}, {"q": "如果TA只能留下一句话给别人，TA更可能说：", "o": [{"t": "“好好照顾自己。”", "a": "F", "b": "C"}, {"t": "“记住你真正想要什么。”", "a": "I", "b": "N"}, {"t": "“别害怕做决定。”", "a": "T", "b": "J"}, {"t": "“去看看世界吧。”", "a": "E", "b": "P"}]}, {"q": "你希望别人看到你的OC第一眼时想到：", "o": [{"t": "安静、可靠、很耐看", "a": "I", "b": "J"}, {"t": "温柔、可爱、想靠近TA", "a": "F", "b": "C"}, {"t": "神秘、危险、很有个性", "a": "V", "b": "N"}, {"t": "自由、明亮、充满可能", "a": "E", "b": "P"}]}, {"q": "如果OC发现自己拥有别人不知道的天赋，TA会：", "o": [{"t": "低调练习，不急着展示", "a": "I", "b": "J"}, {"t": "找最信任的人分享", "a": "F", "b": "E"}, {"t": "立刻研究它能做到什么", "a": "T", "b": "N"}, {"t": "拿来尝试各种新玩法", "a": "P", "b": "V"}]}, {"q": "TA更愿意被哪一种人理解：", "o": [{"t": "能看懂TA沉默的人", "a": "I", "b": "F"}, {"t": "愿意陪TA冒险的人", "a": "E", "b": "P"}, {"t": "能和TA讨论复杂想法的人", "a": "T", "b": "N"}, {"t": "能接住TA情绪的人", "a": "F", "b": "C"}]}, {"q": "如果OC有一件象征自己的物品，TA会选：", "o": [{"t": "一本记录日常的手账", "a": "S", "b": "J"}, {"t": "一枚旧照片或护身符", "a": "F", "b": "I"}, {"t": "一件稀有而锋利的饰品", "a": "V", "b": "T"}, {"t": "一颗来历不明的宝石", "a": "N", "b": "P"}]}, {"q": "当所有人都选择同一个答案时，OC更可能：", "o": [{"t": "确认事实后再决定", "a": "S", "b": "T"}, {"t": "尊重多数人的选择", "a": "F", "b": "C"}, {"t": "故意选择另一条路", "a": "V", "b": "P"}, {"t": "怀疑还有没被发现的第五种答案", "a": "N", "b": "E"}]}, {"q": "如果把OC的灵魂变成一种光，TA更接近：", "o": [{"t": "月光，安静而柔和", "a": "I", "b": "C"}, {"t": "晨光，温暖而明亮", "a": "E", "b": "F"}, {"t": "冷白灯，清晰而锋利", "a": "T", "b": "V"}, {"t": "极光，神秘而不断变化", "a": "N", "b": "P"}]}];
+const DIM = {
+ I:{opp:"E",name:"独处",desc:"更需要自己的空间、观察与内在世界"},
+ E:{opp:"I",name:"外放",desc:"更容易主动连接、表达与制造气氛"},
+ S:{opp:"N",name:"现实",desc:"重视具体经验、细节与可触摸的生活感"},
+ N:{opp:"S",name:"幻想",desc:"重视可能性、象征、故事与想象"},
+ T:{opp:"F",name:"理性",desc:"更倾向分析、原则、效率与清晰判断"},
+ F:{opp:"T",name:"感性",desc:"更关注情绪、关系、共情与温度"},
+ J:{opp:"P",name:"秩序",desc:"喜欢明确结构、计划、边界与完成感"},
+ P:{opp:"J",name:"自由",desc:"喜欢弹性、探索、临场变化与开放结局"},
+ C:{opp:"V",name:"克制",desc:"更重视分寸、稳定、关系与内在坚持"},
+ V:{opp:"C",name:"张力",desc:"更重视冲突、突破、意志与鲜明选择"}
+};
+const TYPE_NAMES = {
+ "INFP-C":"月光系造梦者","INFP-V":"暗色系造梦者","INFJ-C":"静谧守望者","INFJ-V":"神秘策士",
+ "ISFP-C":"小动物系艺术家","ISFP-V":"自由感冒险家","ISFJ-C":"温柔守护者","ISFJ-V":"冷静守护者",
+ "INTP-C":"柔软观察者","INTP-V":"谜题研究者","INTJ-C":"银灰策士","INTJ-V":"高冷执棋者",
+ "ISTP-C":"安静修理师","ISTP-V":"利落独行者","ISTJ-C":"端正执行者","ISTJ-V":"锋利执行者",
+ "ENFP-C":"糖果系探险家","ENFP-V":"恶作剧魔女","ENFJ-C":"花园引路人","ENFJ-V":"耀眼领袖",
+ "ESFP-C":"糖果舞台主角","ESFP-V":"霓虹行动派","ESFJ-C":"甜味照顾者","ESFJ-V":"社交核心",
+ "ENTP-C":"轻盈发明家","ENTP-V":"混沌魔术师","ENTJ-C":"优雅统领者","ENTJ-V":"冷焰女王",
+ "ESTP-C":"阳光行动派","ESTP-V":"锋芒冒险家","ESTJ-C":"可靠管理者","ESTJ-V":"铁律指挥官"
+};
+const TYPE_INTRO = {
+ I:"你的OC更像从内在世界生长出来：不一定主动争夺注意力，但细节、沉默与独处会让角色越来越立体。",
+ E:"你的OC具有明显的外放能量：TA很容易成为场景里的视觉焦点，也更容易通过关系推动剧情。",
+ S:"这个OC的魅力来自真实感：习惯、生活细节、实际能力和具体选择会比宏大的口号更能塑造TA。",
+ N:"这个OC自带故事滤镜：象征、隐喻、梦境、特殊设定和“还有另一层真相”的感觉会很适合TA。",
+ T:"TA的核心魅力偏向判断力与原则：做决定时会考虑逻辑、能力、代价与长期结果。",
+ F:"TA的核心魅力偏向情感与关系：一句话、一个动作、一个未说出口的在意，都可能成为剧情重点。",
+ J:"TA喜欢让世界变得可理解：计划、规则、仪式感和稳定结构会给角色一种可靠的骨架。",
+ P:"你的OC更像开放式角色：临场反应、随机事件、新兴趣与自由选择会不断改变TA的路线。",
+ C:"TA更擅长用克制、分寸与细节建立魅力。很多重要情绪不必说满，留白反而会让角色更耐看。",
+ V:"TA自带较强的角色张力：面对冲突时更容易做出鲜明选择，也更适合承担代价、挑战规则或推动剧情。"
+};
+const sections = ["Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅰ 性格底色","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅱ 关系模式","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅲ 核心价值","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点","Ⅳ 角色锚点"];
+
+let current=0, answers=Array(QUESTIONS.length).fill(null);
+const $=s=>document.querySelector(s);
+function render(){
+  const q=QUESTIONS[current], ans=answers[current];
+  $("#counter").textContent=`第 ${current+1} / ${QUESTIONS.length} 题`;
+  $("#pct").textContent=Math.round(current/QUESTIONS.length*100)+"%";
+  $("#bar").style.width=(current/QUESTIONS.length*100)+"%";
+  $("#sectionName").textContent=sections[current]||"OC人格";
+  $("#qnum").textContent=String(current+1).padStart(2,"0");
+  $("#question").textContent=q.q;
+  $("#options").innerHTML=q.o.map((o,i)=>`<button class="option ${ans===i?'selected':''}" data-i="${i}"><span class="idx">${String.fromCharCode(65+i)}</span><span>${o.t}</span></button>`).join("");
+  document.querySelectorAll(".option").forEach(el=>el.onclick=()=>{answers[current]=+el.dataset.i;render();});
+  $("#prev").disabled=current===0;
+  $("#next").disabled=ans===null;
+  $("#next").textContent=current===QUESTIONS.length-1?"查看结果":"下一题";
+}
+$("#prev").onclick=()=>{if(current>0){current--;render();window.scrollTo({top:0,behavior:"smooth"});}};
+$("#next").onclick=()=>{if(answers[current]===null)return;if(current<QUESTIONS.length-1){current++;render();window.scrollTo({top:0,behavior:"smooth"});}else showResult();};
+
+function calculate(){
+  const keys=["I","E","S","N","T","F","J","P","C","V"], sc=Object.fromEntries(keys.map(k=>[k,0]));
+  answers.forEach((a,i)=>{const o=QUESTIONS[i].o[a];sc[o.a]++;sc[o.b]++;});
+  const pairs=[["I","E"],["S","N"],["T","F"],["J","P"],["C","V"]];
+  const out={}; pairs.forEach(([a,b])=>{const total=sc[a]+sc[b]||1;out[a]=Math.round(sc[a]/total*100);out[b]=100-out[a];});
+  return {sc,out};
+}
+function side(a,b,out){return out[a]>=out[b]?a:b}
+function showResult(){
+  const {out}=calculate();
+  const code=side("I","E",out)+side("S","N",out)+side("T","F",out)+side("J","P",out)+"-"+side("C","V",out);
+  $("#resultCode").textContent=code;
+  $("#typeName").textContent=TYPE_NAMES[code]||"独特型OC";
+  $("#resultIntro").textContent=[code[0],code[1],code[2],code[3],code[5]].map(k=>TYPE_INTRO[k]).join(" ");
+  const pairs=[["I","E"],["S","N"],["T","F"],["J","P"],["C","V"]];
+  $("#metrics").innerHTML=pairs.map(([a,b])=>{
+    const dominant=out[a]>=out[b]?a:b, val=out[dominant];
+    return `<div class="metric"><div class="mhead"><b>${DIM[dominant].name}</b><span>${val}%</span></div><div class="meter"><i style="width:${val}%"></i></div><small>${DIM[dominant].desc}</small></div>`;
+  }).join("");
+  const dominantKeys=[side("I","E",out),side("S","N",out),side("T","F",out),side("J","P",out),side("C","V",out)];
+  const analysisTexts=[
+    `<div class="trait"><b>社交模式</b><span class="tag">${DIM[dominantKeys[0]].name}</span></div><p>${dominantKeys[0]==="I"?"TA需要先拥有自己的空间，再决定要不要向别人打开。人物塑造上可以多写内心独白、观察、克制的动作与没有说出口的反应。":"TA很容易通过人与人的碰撞被看见。人物塑造上适合安排主动搭话、带动气氛、保护同伴或推动事件的行动。"} </p>`,
+    `<div class="trait"><b>世界观</b><span class="tag">${DIM[dominantKeys[1]].name}</span></div><p>${dominantKeys[1]==="N"?"TA天然适合拥有象征物、隐藏设定、梦境、预兆和双层含义；不要急着解释所有东西，留一点未知会更有魅力。":"TA适合从生活细节建立可信度：喜欢什么、怎么工作、遇到小事怎么处理，都可以成为让角色“活起来”的关键。"} </p>`,
+    `<div class="trait"><b>情绪与决策</b><span class="tag">${DIM[dominantKeys[2]].name}</span></div><p>${dominantKeys[2]==="F"?"TA的情绪不是装饰，而是剧情发动机。关系变化、被理解或被误解、信任与失望，都很适合成为角色锚点。":"TA会通过判断、原则和解决问题来证明自己。适合设计道德选择、权衡代价、能力竞争以及“正确但不一定温柔”的剧情。"} </p>`,
+    `<div class="trait"><b>行动节奏</b><span class="tag">${DIM[dominantKeys[3]].name}</span></div><p>${dominantKeys[3]==="J"?"TA需要结构才能发挥稳定实力。可以给TA明确目标、固定习惯、仪式感或长期计划，再安排意外事件测试TA的控制感。":"TA的魅力来自变化。给TA留出临场选择、突然的新兴趣、意外相遇和开放结局，角色会比固定路线更有生命力。"} </p>`,
+    `<div class="trait"><b>角色内核</b><span class="tag">${DIM[dominantKeys[4]].name}</span></div><p>${dominantKeys[4]==="C"?"TA的魅力更适合从克制与稳定中生长：重视关系、分寸和长期坚持。写作时可以多留下未说出口的情绪，让行动自己证明TA的在意。":"TA的魅力来自鲜明的内在张力：TA更容易在压力、冲突和选择中展现意志。可以给TA安排需要承担代价的决定，让角色更有力量感。"} </p>`
+  ];
+  $("#analysis").innerHTML=analysisTexts.join("");
+  
+  const summary=`你的OC是「${TYPE_NAMES[code]||"独特型OC"}」${code}。TA拥有独特的人格组合：${DIM[dominantKeys[0]].name}、${DIM[dominantKeys[1]].name}、${DIM[dominantKeys[2]].name}、${DIM[dominantKeys[3]].name}与${DIM[dominantKeys[4]].name}共同构成了TA的核心魅力。TA擅长用自己的方式理解世界，在关系、选择和成长中展现出独属于自己的优点。这样的TA值得被喜欢，也值得拥有更加丰富的故事。`;
+  $("#summary").textContent=summary;
+  $("#test").classList.add("hidden");$("#result").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#restart").onclick=()=>{answers=Array(QUESTIONS.length).fill(null);current=0;$("#result").classList.add("hidden");$("#test").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"});};
+$("#copy").onclick=async()=>{
+  const code=$("#resultCode").textContent;
+  const text=`《OC人格测试60问》结果\n${code}｜${$("#typeName").textContent}\n${$("#summary").textContent}`;
+  try{await navigator.clipboard.writeText(text);$("#copy").textContent="已复制 ✓";setTimeout(()=>$("#copy").textContent="复制结果",1500)}catch(e){alert(text)}
+};
+render();
+</script>
+
+<footer class="site-credit" aria-label="site credit">
+  <span>@ginyu</span>
+</footer>
+</body>
+</html>
